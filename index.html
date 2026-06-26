@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiori's Live Memory</title>
+    <link rel="stylesheet" href="three_style .css">
+</head>
+<body>
+
+    <div class="header">SHIORI’S LIVE MEMORY</div>
+
+    <div class="container">
+        <div class="item item-photo-top is-photo">
+            <img src="20250628_214204.jpg" alt="頂部照片" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        
+        <div class="item item-live-photo is-photo" data-target="live-photo">LIVE 相簿<small>最愛的相片 讓你挑一張 千萬個片刻 誰在你身旁</small></div>
+        
+        <div class="item item-article" data-target="article">關於我<small>人生不是在看演唱會就是在去的路上</small></div>
+        
+        <div class="item item-photo-left is-photo">
+            <img src="SNOW_20220101_221737_904.jpg" alt="左側照片" style="width:100%; height:100%; object-fit:cover; border-radius:4px;">
+        </div>
+        
+        <div class="item item-note" data-target="note">演唱會紀錄<small>回憶是你我 生存的地方</small></div>
+        
+        <div class="item item-trivia" data-target="trivia">趣事記錄<small>喝到掛 唱到啞 笑到流淚 哭到趴</small></div>
+        
+        <div class="item item-photo-right is-photo">
+            <img src="MEITU_20240623_152043968.jpg" alt="右下照片" style="width:100%; height:100%; object-fit:cover; border-radius:4px;">
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-window">
+            <button class="close-btn" id="closeBtn">&times;</button>
+            <div class="modal-header" id="modalTitle">標題</div>
+            <div class="modal-body" id="modalContent">這裡放內容...</div>
+        </div>
+    </div>
+
+    <script>
+        
+        const mainContentData = {
+            "article": { title: "簡介", content: "<p>嗨嗨，我是Shiori，這裡是我過往參戰過的演唱會紀錄網頁!很多流水帳XD 目前主要追樂團比較多，下面是目前我在聽的團跟歌手：</p><p><strong>日本樂團</strong></p><p><small>UVERworld</small></p><p><small>MY FIRST STORY</small></p><p><small>ONE OK ROCK</small></p><p><strong>日本歌手</strong></p><p><small>Aimer</small></p><p><strong>臺灣樂團</strong></p><p><small>五月天</small></p><p>希望來到這裡的你可以看得開心!</p>" },
+            "trivia": { title: "場內外有趣小故事", content: "<p>2024.01.01</p><p>今天到棒球場後，馬上找到墨墨，然後已經有好多小物主在發小物了，我開始發小物後，真的不誇張，我限動還沒發完小物就已經發一半了，我限動發完過2分鐘就全發完了</p><p>我：？？？？？</p><p>看來下次可以考慮印個100份了接著就悠閒等要交換的小物主來，今天也跟AOI換到小物了！我也終於看見y本人了，大E人真的超會聊XD 然後y直接叫我挑5張小卡走，我再次受寵若驚XD</p>" }
+        };
+
+        const noteDetailData = {
+            "tour2025": { title: "2021.12.25", content: `<p><strong>演出地點：</strong>高雄世運主場館</p><p>五月天 好好好想見到你 高雄場</p><p>在今天聖誕夜，五月天陪我們一起度過，五月天今天唱了好多好多老歌，像是志明與春嬌、垃圾車、瘋狂世界等，我一整個嗨爆</p><p>盛夏光年一出來我超開心，是現場版！！！！然後他們還唱了軋車，作陣來軋車~然後經典五月天與五迷們的互動場面來了！！！</p><p>阿信：嘿嘿嘿嘿！</p><p>五迷：嘿嘿嘿嘿！</p><p>然後是各團員一起與粉絲嘿嘿嘿嘿！我用盡生命在喊w MC的時候依舊是熟悉的五月天垃圾話，尺度大開，還不忘針對冠佑XD 蜆精跟白糖粿都超好笑w</p><p>阿信：2021年，我們度過了許多風風雨雨，大家帶著口罩，不曉得這樣的日子還會持續到什麼時候，但是，我們相信，很快的我們就能夠一起度過這樣的日子，雖然現在時間還有點早，但我還是想要請各位，跟五月天一起倒數，迎接2022年</p><p>這一刻，五月天帶著我們，來到了新的一年，新的瞬間</p><p>今天真的真的是超級棒的聖誕夜，謝謝五月天今天帶給我的快樂回憶</p>` },
+            "fes2025": { title: "2023.03.29 生日場", content: `<p><strong>演出地點：</strong>高雄世運主場館</p><p>今天跟好友同行一起去看五月天，等今天等超久的！！！這次2張票都有搶到扭蛋👍所以有提早過去世運，大概15點左右到現場</p><p>我們16：30進場，這次買到的是B5的第一排，進去坐後才發現離B舞台真的有夠近！！</p><p>這次我沒買新版螢光棒XD新版頗貴的，而且聽說災情很多（好像是很容易斷掉）所以我就拿出去年好好場的螢光棒了，換了新電池再戰今年💪五月天一出場我整個人像瘋了一樣一直大叫XD興奮到唱開場曲2012時我直接失憶，這次唱了好多我的愛曲我真的好快樂，每首幾乎都跟著唱、螢光棒大力搖</p><p>阿信：今天是五月天的生日，也是你們的另一個生日，謝謝你們一起來慶祝</p><p>阿信說今年是第24年，本來如果從成軍開始算要26年，然後說要從冠佑加入那年開始算不然會太歡樂XD 所以是24最後安可唱了憨人+一小段瘋狂世界，憨人最後的lalala大合唱真的超級感動😭</p><p>10年前末日時沒有搭上諾亞方舟，10年後我搭上了五月天的時光機回到了當年的諾亞方舟，雖然五月天常說加入他們不嫌晚，但我都覺得超級晚的啊錯過了好多，真的聽著五月天的歌長大，喜歡他們超久了</p><p>總之這次的諾亞方舟生日場我玩的超級開心！謝謝五月天！！！生日快樂🎂🎂🎉🎉</p>
+
+` },
+            "live2025": { title: "2024.01.01", content: `<p><strong>演出地點：臺中洲際棒球場</strong></p><p>打repo前讓我抱怨一下相音的app，我開場前要連藍牙完全連不上，直接當掉，都已經提前綁定好了現場連不上真的心酸，最後直接放棄連線，反正有中控上就好，然後廁所大排長龍我真的是壓線衝到位置看開場VCR</p><p>VCR MAYDAY航空，怪獸石頭冠佑阿信很悠閒的坐在裡面，瑪莎勒，跑去開飛機了XDD 蔡昇晏下次是不是要直接開郵輪了哈哈，飛機降落後，機艙門打開，五月天正式出場！（真的是下飛機的set，我們全場2萬多人接機）開場曲OAOA，開場那套衣服真的超級好看！</p><p>入陣曲是公司編曲，我聽到公司編曲的入陣曲了嗚嗚嗚好愛好愛真的好燃，中間是歷代專輯歌曲精選，好多我超愛的歌，完全回憶殺</p><p>這次MC也是講了一堆五月天式的垃圾話，每一段都超好笑，有夠荒謬哈哈，但也有很多感人的時刻，像是後面的倔強笑忘歌等等，全場一起大合唱真的很容易感動，最後結束撿了一大堆紙花XD 然後我竟然看到士杰從控台走出來！但我根本不敢叫他XD只能默默在心裡說聲謝謝然後目送士杰離開</p><p>原本滑ptt五版，大家都在說這次主題看起來就很像剛好25周年臨時拼湊的，畢竟去年巡迴場次真的滿到不行，哪有時間弄新東西，結果一去現場大家都狠狠被五月天打臉，臉真的是超級腫也超級爽的啦XD 他們這次真的誠意滿滿啊，舞美真的有夠讚，視訊畫面也都超級用心的藏了超多彩蛋，歌單也是讚，看一次根本不夠啦，好啦，我repo終於打完了，下次我還會再去看5525，這已經列入我最愛的主題了</p>` },
+			"live2024": { title: "2024.06.23", content: `<p><strong>演出地點：</strong>林口體育館</p><p>今天外面超熱，幸好週邊排很快，買了手環做紀念，中途跑去長庚環球吹冷氣，結果15點多到林口體育館的時候飄毛毛雨（ </p><p>我的位置沒辦法看到完整的主舞台背景，Aimer有時候會被delay tower擋住，下次我一定要往下坐特區</p><p>第一首星屑ビーナス，我就開始想哭了，唱第二首Re: rain 3nuits ver 我的眼淚不值錢，唱ninelie我超嗨，而且我有被舞台燈光吸引到，超帥的，今天還聽到花の唄、800、Brave shine等等，反正每一首都我愛曲</p><p>唱遥か前Aimer請我們想像大海的樣子然後聽這首歌，這首真的超適合在海邊聽，還有大家一直敲碗的茜さす，燈光真的超棒，我也超愛這首，當初看夏目友人帳ED聽到這首就超愛😭カタオモイ出來全場一起拍手打節奏，從這裡開始場內終於沒那麼i了哈哈</p><p>然後Aimer問我們你們的熱情難道只有這樣嗎，接著殘響前奏出來下面特區都站起來了，Aimer也叫我們一起嗨，我：啊啊啊啊啊啊啊啊啊啊（亂搖亂晃）今天大家滿配合的「残響」唱的超大聲，就是要這樣嘛😌殘響一唱完直接接ONE，我的手拍得超痛但我好爽，MC好幾次Aimer一直跟我們告白，說愛大家喜歡大家，也說時隔5年不見，想讓大家都開心，也說為大家唱歌是她活在世上的意義，只要她還能唱出聲音就會為大家繼續唱下去用中文說了一次謝謝大家發現她和她的音樂 而且還來到現場支持，聽完眼淚真的不值錢Aimer女神都給妳了😭</p><p>安可曲是六等星の夜，在唱的時候我看到週邊看台跟特區都開始打開手機手電筒點亮星星，全場星光點點的時候真的很漂亮，今天真的過得很開心，有Aimer女神滿滿的愛我又幸福了，下次一定還去</p>` }
+        };
+
+        const livePhotoDetailData = {
+            "pic20250705": {
+                title: "五月天 好好好想見到你",
+                content: `
+                    <div class="photo-sub-grid">
+                       <img src="20211225_175913.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20211225_184359.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20220101_163744.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20220101_213515.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                    </div>
+                `
+            },
+            "pic20250711": {
+                title: "超犀利趴13",
+                content: `
+                    <div class="photo-sub-grid">
+                       <img src="20240824_124616.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20240825_183850.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20240825_180938.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20240825_145448.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20240824_211632.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20240824_222612.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                    </div>
+                `
+            },
+            "pic20250712": {
+                title: "5525大巨蛋",
+                content: `
+                    <div class="photo-sub-grid">
+                       <img src="20250628_164648.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20250628_204602.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20250711_202127.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20250711_195630.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20250712_195112.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+                       <img src="20250712_213726.jpg" style="width:100%; height:130px; object-fit:cover; border:2px solid var(--primary-color); border-radius:4px;">
+
+                    </div>
+                `
+            }
+        };
+
+        const items = document.querySelectorAll('.item');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+        const closeBtn = document.getElementById('closeBtn');
+
+        function renderNoteList() {
+            modalTitle.innerHTML = "repo";
+            modalContent.innerHTML = `
+                <ul class="live-list">
+                    <li class="live-list-item" data-detail="tour2025">2021.12.25 五月天 好好好想見到你 高雄場</li>
+                    <li class="live-list-item" data-detail="fes2025">2023.03.29 五月天2023諾亞方舟10週年進化</li>
+                    <li class="live-list-item" data-detail="live2025">2024.01.01 5525 回到那一天 元旦台中場</li>
+                    <li class="live-list-item" data-detail="live2024">𝐀𝐢𝐦𝐞𝐫 𝟑𝐧𝐮𝐢𝐭𝐬 𝐭𝐨𝐮𝐫 𝟐𝟎𝟐𝟒 𝐢𝐧 𝐓𝐀𝐈𝐏𝐄𝐈 𝟎𝟔𝟐𝟑</li>
+                </ul>
+            `;
+            modalContent.querySelectorAll('.live-list-item').forEach(listItem => {
+                listItem.addEventListener('click', () => {
+                    const detail = noteDetailData[listItem.getAttribute('data-detail')];
+                    if (detail) {
+                        modalTitle.innerHTML = `<button class="back-btn" id="backToNote">← 返回列表</button> <span>詳細心得</span>`;
+                        modalContent.innerHTML = `<h3>${detail.title}</h3>${detail.content}`;
+                        document.getElementById('backToNote').addEventListener('click', renderNoteList);
+                    }
+                });
+            });
+        }
+
+        function renderLivePhotoGallery() {
+            modalTitle.innerHTML = "LIVE照片精選";
+            modalContent.innerHTML = `
+                <div class="polaroid-gallery">
+                    <div class="polaroid-card" data-photo="pic20250705">
+                        <img src="20211225_184359.jpg" alt="7.5演出">
+                        <div class="polaroid-date">五月天 好好好想見到你</div>
+                    </div>
+                    
+                    <div class="polaroid-card" data-photo="pic20250711">
+                        <img src="20240825_180938.jpg" alt="7.11彩排">
+                        <div class="polaroid-date">超犀利趴13</div>
+                    </div>
+                    
+                    <div class="polaroid-card" data-photo="pic20250712">
+                        <img src="20250712_195112.jpg" alt="7.12散場">
+                        <div class="polaroid-date">5525大巨蛋</div>
+                    </div>
+                </div>
+            `;
+            
+            modalContent.querySelectorAll('.polaroid-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    renderLivePhotoDetail(card.getAttribute('data-photo'));
+                });
+            });
+        }
+
+        function renderLivePhotoDetail(key) {
+            const detail = livePhotoDetailData[key];
+            if (detail) {
+                modalTitle.innerHTML = `<button class="back-btn" id="backToGallery">← 返回相簿</button> <span>${detail.title}</span>`;
+                modalContent.innerHTML = detail.content;
+                document.getElementById('backToGallery').addEventListener('click', renderLivePhotoGallery);
+            }
+        }
+
+        items.forEach(item => {
+            item.addEventListener('click', () => {
+                const targetKey = item.getAttribute('data-target');
+                if (!targetKey) return; 
+                
+                if (targetKey === 'note') {
+                    renderNoteList();
+                    modalOverlay.classList.add('active');
+                } else if (targetKey === 'live-photo') {
+                    renderLivePhotoGallery();
+                    modalOverlay.classList.add('active');
+                } else {
+                    const data = mainContentData[targetKey];
+                    if (data) {
+                        modalTitle.innerHTML = data.title;
+                        modalContent.innerHTML = data.content;
+                        modalOverlay.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        function closeModal() { modalOverlay.classList.remove('active'); }
+        closeBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+    </script>
+</body>
+</html>
